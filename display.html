@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Study Abroad - Hero Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #0B0B0B;
+            color: #F5EFE6;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* Background Effects */
+        .bg-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glow-blob.blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #C8A96B;
+            top: -200px;
+            left: -100px;
+        }
+
+        .glow-blob.blob-2 {
+            width: 600px;
+            height: 600px;
+            background: #D6C2A8;
+            bottom: -250px;
+            right: -150px;
+            filter: blur(180px);
+            animation-delay: 1s;
+        }
+
+        .gradient-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5), rgba(0,0,0,1));
+        }
+
+        .radial-gradient {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background: radial-gradient(circle at center, rgba(200,169,107,0.08) 0%, transparent 70%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            rounded-full;
+            border: 1px solid rgba(200, 169, 107, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #C8A96B;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        nav {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            nav {
+                display: flex;
+            }
+        }
+
+        nav a {
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            color: rgba(245, 239, 230, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #C8A96B;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #C8A96B;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 1023px) {
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            padding-top: 8rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 5rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Left Content */
+        .left-content h3 {
+            color: #C8A96B;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            margin-bottom: 1.25rem;
+            font-size: 0.875rem;
+            animation: fadeInUp 0.8s ease-out;
+            font-weight: 400;
+        }
+
+        .left-content h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.15s;
+        }
+
+        @media (min-width: 768px) {
+            .left-content h1 {
+                font-size: 4.5rem;
+            }
+        }
+
+        .highlight {
+            color: #C8A96B;
+            display: block;
+        }
+
+        .left-content > p {
+            max-width: 32rem;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            color: #D6C2A8;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.30s;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.45s;
+        }
+
+        button {
+            border: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #C8A96B;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(200, 169, 107, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #F5EFE6;
+            backdrop-filter: blur(40px);
+        }
+
+        .btn-secondary:hover {
+            border-color: #C8A96B;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .arrow-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        button:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.60s;
+        }
+
+        .stat-item h4 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #C8A96B;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-item p {
+            font-size: 0.875rem;
+            color: #D6C2A8;
+        }
+
+        /* Right Content */
+        .right-content {
+            position: relative;
+            animation: scaleIn 1s ease-out;
+        }
+
+        .glow-decoration {
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(200, 169, 107, 0.2);
+            filter: blur(60px);
+        }
+
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+            border: 1px solid rgba(200, 169, 107, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            box-shadow: 0 0 60px rgba(200, 169, 107, 0.1);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 700px;
+            background: linear-gradient(135deg, rgba(200, 169, 107, 0.1) 0%, rgba(214, 194, 168, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C8A96B;
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0.3), transparent);
+        }
+
+        /* Floating Card */
+        .floating-card {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            backdrop-filter: blur(40px);
+            animation: floating 4s ease-in-out infinite;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card > div h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .floating-card > div p {
+            font-size: 0.875rem;
+            color: #C8A96B;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Pulse Line */
+        .pulse-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #C8A96B, transparent);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scaleX(0.9);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-container">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+        <div class="gradient-bg"></div>
+        <div class="radial-gradient"></div>
+    </div>
+
+    <!-- Header/Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">HOPE STUDY ABROAD</div>
+            
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#services">Services</a>
+                <a href="#universities">Universities</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main>
+        <div class="container">
+            <div class="content-grid">
+                <!-- Left Content -->
+                <div class="left-content">
+                    <h3>Premium Overseas Education Consultancy</h3>
+                    
+                    <h1>
+                        Turn Your Dreams Into
+                        <span class="highlight">Global Success</span>
+                    </h1>
+
+                    <p>
+                        Premium guidance for higher education in Russia and China. From university admissions and scholarships to visas and international career opportunities.
+                    </p>
+
+                    <div class="button-group">
+                        <button class="btn-primary">
+                            Start Your Journey
+                            <span class="arrow-icon">→</span>
+                        </button>
+                        <button class="btn-secondary">
+                            Book Free Consultation
+                        </button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h4>500+</h4>
+                            <p>Students Placed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>98%</h4>
+                            <p>Visa Success</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>120+</h4>
+                            <p>Universities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Hero Image -->
+                <div class="right-content">
+                    <div class="glow-decoration"></div>
+                    
+                    <div class="hero-card">
+                        <div class="image-placeholder">
+                            ✨ Study Abroad Hero Image
+                        </div>
+                        <div class="overlay-gradient"></div>
+
+                        <!-- Floating Card -->
+                        <div class="floating-card">
+                            <div>
+                                <p>Study Destination</p>
+                                <h3>Russia & China</h3>
+                            </div>
+                            <div style="text-align: right;">
+                                <p>Consultation</p>
+                                <h3>Free</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Bottom Line -->
+        <div class="pulse-line"></div>
+    </main>
+</body>
+</html>
